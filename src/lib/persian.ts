@@ -26,7 +26,7 @@ export function toJalali(date: Date): { year: number; month: number; day: number
 
 export function jalaliString(date: Date): string {
   const d = toJalali(date)
-  return `${d.year}/${d.month}/${String(d.day).padStart(2, '0')}`
+  return `${d.year}/${String(d.month).padStart(2, '0')}/${String(d.day).padStart(2, '0')}`
 }
 
 const digits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹']

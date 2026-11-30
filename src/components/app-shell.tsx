@@ -8,6 +8,7 @@ const nav = [
   { to: '/products', label: 'انبار' },
   { to: '/reports', label: 'گزارشات' },
   { to: '/calculator', label: 'ماشین حساب' },
+  { to: '/backup', label: 'پشتیبان گیری' },
   { to: '/settings', label: 'تنظیمات' },
 ] as const
 

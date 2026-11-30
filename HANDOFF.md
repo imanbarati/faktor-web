@@ -18,11 +18,18 @@ Implemented:
 - App shell, RTL Persian UI shell, dashboard stub, global CSS (`src/styles.css`) with one accent color and a fixed spacing scale.
 - Root route renders full `<html>` shell with meta/OG/JSON-LD; canonical only when `VITE_SITE_URL` is set.
 
-Not implemented yet (see `PORT_CHECKLIST` in `../MSFaktor-Android-Port` for the feature map):
-- Route pages: `/invoices`, `/invoices/$id`, `/customers`, `/products`, `/reports`, `/calculator`, `/settings`, `/backup`.
-- SEO server routes `sitemap[.]xml.ts`, `robots[.]txt.ts`.
-- Tests under `tests/` (package script already wired to `node --test tests/*.test.mjs`).
-- GitHub Actions deploy workflow and README secrets documentation (being added at push time — verify).
+Implemented after the first push (all verified with `npm run build` and a running dev server):
+- Route pages `/invoices`, `/invoices/new`, `/invoices/$id`, `/customers`, `/products`, `/reports`, `/calculator`, `/settings`, `/backup` with loaders, forms and mutations.
+- SEO server routes `sitemap[.]xml.ts` and `robots[.]txt.ts`.
+- README with secrets/variables and `.github/workflows/deploy.yml`.
+
+Still open for a future agent:
+- Tests under `tests/` (script wired but no test file yet).
+- SMS transport and Iranian e-invoicing submission UI (outbox data endpoints exist only).
+- True template/print subsystem (currently a data grid + inline arithmetic, no PDF renderer).
+- Unit tests for Jalali conversion and Persian number formatting.
+
+Verified at handoff: `npm run build` PASS; local D1 migration applied (16 commands); dev server returned 200 for `/`, `/customers`, `/invoices`; API GET `/api/customers`, `/api/products`, `/api/invoices`, `/api/invoices/1`, `/api/reports/summary` all returned seeded data; POST create customer and create invoice both returned 200 with correct totals; SSR title and robots.txt present. UTF-8 Persian payloads work when the client sends `charset=utf-8` (shell curl without it mangles text to `?`).
 
 ## Exact next steps
 
